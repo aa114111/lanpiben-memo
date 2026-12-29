@@ -1,0 +1,41 @@
+{
+  "name": "lanpiben",
+  "version": "1.0.4",
+  "private": true,
+  "type": "module",
+  "description": "蓝皮本：带录音、MP3 音频库和加密密码本的随身备忘录",
+  "scripts": {
+    "test": "node scripts/smoke-test.mjs && node scripts/test-calc.mjs && node scripts/test-extras.mjs && node scripts/test-backup.mjs && node scripts/test-links.mjs && node scripts/test-shell.mjs && node scripts/test-ksu.mjs && node scripts/test-fanggeji.mjs && node scripts/test-games.mjs && node scripts/test-alarm.mjs && node scripts/test-sketch.mjs && node scripts/test-mp3.mjs && node scripts/test-patch-android.mjs && node scripts/test-util.mjs",
+    "test:backup": "node scripts/test-backup.mjs",
+    "test:links": "node scripts/test-links.mjs",
+    "test:shell": "node scripts/test-shell.mjs",
+    "test:ksu": "node scripts/test-ksu.mjs",
+    "test:fanggeji": "node scripts/test-fanggeji.mjs",
+    "test:games": "node scripts/test-games.mjs",
+    "test:ui": "node scripts/smoke-test.mjs",
+    "test:calc": "node scripts/test-calc.mjs",
+    "test:extras": "node scripts/test-extras.mjs",
+    "test:alarm": "node scripts/test-alarm.mjs",
+    "test:sketch": "node scripts/test-sketch.mjs",
+    "test:mp3": "node scripts/test-mp3.mjs",
+    "test:android": "node scripts/test-patch-android.mjs",
+    "test:util": "node scripts/test-util.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "build:fanggeji": "node scripts/build-fanggeji.mjs",
+    "build:www": "node scripts/copy-www.mjs",
+    "cap:add": "node scripts/copy-www.mjs && npx cap add android && node scripts/patch-android.mjs",
+    "cap:sync": "node scripts/copy-www.mjs && npx cap sync android && node scripts/patch-android.mjs",
+    "apk:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^24.1.0"
+  }
+}

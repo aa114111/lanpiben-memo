@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#203a86">
+<meta name="description" content="蓝皮本：带便签、待办、录音、音频库、加密密码本、计算器、记账本、倒数日、闹钟和手写涂鸦的随身备忘录。所有数据只保存在本机。">
+<title>蓝皮本 · 随身备忘录</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 5 3 3v1H7v-1l3-3zM12 13v7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 10.5v5M13.5 10.5v5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19.5h14"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5M12 14.5v2.5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17 12v3.5M20 12v2.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 00-1.5-1.5H6A1.5 1.5 0 004.5 6v8A1.5 1.5 0 006 15.5h2.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16M9.9 6A9.7 9.7 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 01-3.3 4M6.3 7.6A16 16 0 002.5 12s3.5 6.5 9.5 6.5a9.4 9.4 0 004.2-1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 4.5v15M15 7.5v9M19 10.5v3M21 12h.01"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 11-2.2-5.3M19.5 4.5v4h-4"/></symbol>
+  <symbol id="i-mp3" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6zM14 3.5v4h4"/><path d="M9.5 16.5v-4l3.5-.8v3.8"/><circle cx="8.6" cy="16.6" r="1"/><circle cx="12.1" cy="15.6" r="1"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></symbol>
+  <symbol id="i-todo" viewBox="0 0 24 24"><path d="M4.5 7.5l2 2 3.5-3.8M4.5 15.5l2 2 3.5-3.8M13 8h6.5M13 16h6.5"/></symbol>
+  <symbol id="i-ledger" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 7.5l3 4 3-4M9 11.5h6M9 15h6M12 11.5V17"/></symbol>
+  <symbol id="i-days" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 13v3"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M18.5 4.5l1 1-8.5 9-2.5.5.5-2.5zM8.5 15.5c-2 0-2.5 1.5-3 3 .8.8 2.5 1.2 3.8.3 1-.7 1.2-2.1.7-3.3"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 7.5L4.5 11l4 3.5M4.5 11H14a5 5 0 010 10h-3"/></symbol>
+  <symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.6 1.6M4.8 4.2L2.6 6.4M19.2 4.2l2.2 2.2M8 19.2l-1.6 2M16 19.2l1.6 2"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6zM14 3.5v4h4M9 11.5h6M9 15h6"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9.5L11 12.5l-3.5 3M12.5 15.5h4"/></symbol>
+  <symbol id="i-module" viewBox="0 0 24 24"><path d="M12 3.5l8 4.5-8 4.5-8-4.5zM4 12l8 4.5 8-4.5M4 16l8 4.5 8-4.5"/></symbol>
+  <symbol id="i-blocks" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M7.5 8h9a4.5 4.5 0 014.4 5.4l-.6 3.1a2.6 2.6 0 01-4.5 1.2L14.6 16H9.4l-1.2 1.7a2.6 2.6 0 01-4.5-1.2l-.6-3.1A4.5 4.5 0 017.5 8z"/><path d="M8 10.8v3.4M6.3 12.5h3.4M15.3 11.8h.01M17.6 13.8h.01"/></symbol>
+</svg>
+
+<div class="desk">
+  <div class="notebook" id="app">
+
+    <header class="cover">
+      <div class="cover-row">
+        <div>
+          <h1 class="brand">蓝皮本</h1>
+          <p class="today" id="todayLine"></p>
+        </div>
+        <div class="seal" aria-hidden="true"><span>记</span></div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="功能分区">
+        <button class="tab is-active" role="tab" aria-selected="true" data-tab="notes" id="tab-notes">
+          <svg class="icon"><use href="#i-pencil"/></svg><span>便签</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="todo" id="tab-todo">
+          <svg class="icon"><use href="#i-todo"/></svg><span>待办</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="record" id="tab-record">
+          <svg class="icon"><use href="#i-mic"/></svg><span>录音</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="music" id="tab-music">
+          <svg class="icon"><use href="#i-music"/></svg><span>音乐</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="vault" id="tab-vault">
+          <svg class="icon"><use href="#i-key"/></svg><span>密码</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="calc" id="tab-calc">
+          <svg class="icon"><use href="#i-calc"/></svg><span>计算</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="ledger" id="tab-ledger">
+          <svg class="icon"><use href="#i-ledger"/></svg><span>记账</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="days" id="tab-days">
+          <svg class="icon"><use href="#i-days"/></svg><span>倒数</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="alarm" id="tab-alarm">
+          <svg class="icon"><use href="#i-alarm"/></svg><span>闹钟</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="sketch" id="tab-sketch">
+          <svg class="icon"><use href="#i-brush"/></svg><span>涂鸦</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="shell" id="tab-shell">
+          <svg class="icon"><use href="#i-terminal"/></svg><span>命令</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="ksu" id="tab-ksu">
+          <svg class="icon"><use href="#i-module"/></svg><span>模块</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="tetris" id="tab-tetris">
+          <svg class="icon"><use href="#i-blocks"/></svg><span>方块</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="adventure" id="tab-adventure">
+          <svg class="icon"><use href="#i-game"/></svg><span>冒险</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="page">
+
+      <!-- 便签 -->
+      <section class="panel is-active" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes">
+        <div class="toolbar">
+          <label class="search">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input id="noteSearch" type="search" placeholder="搜索便签" autocomplete="off" enterkeyhint="search">
+          </label>
+          <button class="btn btn-primary" id="newNoteBtn" type="button">
+            <svg class="icon"><use href="#i-plus"/></svg><span>新建</span>
+          </button>
+        </div>
+        <div class="list" id="noteList"></div>
+        <div class="empty" id="notesEmpty" hidden>
+          <svg class="empty-icon"><use href="#i-pencil"/></svg>
+          <p class="empty-title" id="notesEmptyTitle">还没有便签</p>
+          <p class="empty-text" id="notesEmptyText">点右上角“新建”，把想记的事写下来。</p>
+        </div>
+      </section>
+
+      <!-- 待办 -->
+      <section class="panel" id="panel-todo" role="tabpanel" aria-labelledby="tab-todo" hidden>
+        <form class="todo-add" id="todoForm" autocomplete="off">
+          <input id="todoInput" type="text" maxlength="120" placeholder="要做什么？" aria-label="新的待办" enterkeyhint="done">
+          <button class="btn btn-primary" type="submit">
+            <svg class="icon"><use href="#i-plus"/></svg><span>添加</span>
+          </button>
+        </form>
+        <div class="todo-bar">
+          <span class="todo-summary" id="todoSummary"></span>
+          <button class="text-btn todo-clear" id="todoClearDone" type="button" hidden>清除已完成</button>
+        </div>
+        <div class="list" id="todoList"></div>
+        <div class="empty" id="todoEmpty" hidden>
+          <svg class="empty-icon"><use href="#i-todo"/></svg>
+          <p class="empty-title">还没有待办</p>
+          <p class="empty-text">在上面写下要做的事，或者在便签编辑页点“转待办”把正文按行加进来。点圆圈打勾，点文字可以修改，点图钉把它置顶。</p>
+        </div>
+      </section>
+
+      <!-- 录音 -->
+      <section class="panel" id="panel-record" role="tabpanel" aria-labelledby="tab-record" hidden>
+        <div class="recorder" id="recorder">
+          <p class="rec-state" id="recState">点击开始录音</p>
+          <p class="rec-time" id="recTime" aria-live="off">00:00</p>
+          <div class="rec-meter" aria-hidden="true"><span id="recLevel"></span></div>
+          <button class="rec-btn" id="recBtn" type="button" aria-label="开始录音">
+            <svg class="icon icon-mic"><use href="#i-mic"/></svg>
+            <svg class="icon icon-stop"><use href="#i-stop"/></svg>
+          </button>
+          <p class="rec-hint" id="recHint">录音会保存在本机，停止后可以转成 MP3。</p>
+        </div>
+        <h2 class="section-title">我的录音 <span class="count" id="recCount"></span></h2>
+        <div class="list" id="recList"></div>
+        <div class="empty" id="recEmpty" hidden>
+          <svg class="empty-icon"><use href="#i-wave"/></svg>
+          <p class="empty-title">还没有录音</p>
+          <p class="empty-text">点上面的红色按钮开始录，再点一次停止并保存。</p>
+        </div>
+      </section>
+
+      <!-- MP3 -->
+      <section class="panel" id="panel-music" role="tabpanel" aria-labelledby="tab-music" hidden>
+        <div class="import-box">
+          <button class="btn btn-primary" id="importBtn" type="button">
+            <svg class="icon"><use href="#i-upload"/></svg><span>添加音频</span>
+          </button>
+          <input id="fileInput" type="file" accept=".mp3,.m4a,.m4b,.aac,.wav,.wave,.flac,.ogg,.oga,.opus,.webm,.3gp,.3gpp,.amr,.mka,audio/*" multiple hidden>
+          <p class="import-hint">支持 MP3、M4A/AAC、WAV、FLAC、OGG、Opus、WebM、3GP、AMR 等常见音频文件，存进本机随时播放。</p>
+        </div>
+        <h2 class="section-title">音频库 <span class="count" id="musicCount"></span></h2>
+        <div class="list" id="musicList"></div>
+        <div class="empty" id="musicEmpty" hidden>
+          <svg class="empty-icon"><use href="#i-music"/></svg>
+          <p class="empty-title">音频库是空的</p>
+          <p class="empty-text">点“添加音频”选文件，或在录音页把录音转成 MP3 存进来。</p>
+        </div>
+      </section>
+
+      <!-- 密码 -->
+      <section class="panel" id="panel-vault" role="tabpanel" aria-labelledby="tab-vault" hidden>
+        <!-- 未设置主密码 -->
+        <div class="vault-gate" id="vaultSetup" hidden>
+          <div class="gate-head">
+            <svg class="gate-icon"><use href="#i-lock"/></svg>
+            <h2>设置主密码</h2>
+            <p>密码本用主密码加密后才存到本机。主密码不会被上传，也不保存明文，忘了就解不开。</p>
+          </div>
+          <form id="vaultSetupForm" autocomplete="off" novalidate>
+            <label class="field">
+              <span>主密码（至少 6 位）</span>
+              <input type="password" id="setupPass1" autocomplete="new-password" placeholder="想一个只有你知道的密码">
+            </label>
+            <label class="field">
+              <span>再输一次</span>
+              <input type="password" id="setupPass2" autocomplete="new-password" placeholder="确认主密码">
+            </label>
+            <label class="field">
+              <span>密码提示（可不填）</span>
+              <input type="text" id="setupHint" maxlength="40" placeholder="比如：老家门牌号">
+            </label>
+            <p class="form-error" id="setupError" role="alert" hidden></p>
+            <button class="btn btn-primary btn-block" type="submit">创建密码本</button>
+          </form>
+        </div>
+
+        <!-- 已锁定 -->
+        <div class="vault-gate" id="vaultLocked" hidden>
+          <div class="gate-head">
+            <svg class="gate-icon"><use href="#i-lock"/></svg>
+            <h2>密码本已锁定</h2>
+            <p>输入主密码查看保存的账号和密码。</p>
+          </div>
+          <form id="vaultUnlockForm" autocomplete="off" novalidate>
+            <label class="field">
+              <span>主密码</span>
+              <input type="password" id="unlockPass" autocomplete="current-password" placeholder="输入主密码">
+            </label>
+            <p class="hint-line" id="vaultHintLine" hidden></p>
+            <p class="form-error" id="unlockError" role="alert" hidden></p>
+            <button class="btn btn-primary btn-block" type="submit" id="unlockBtn">解锁</button>
+          </form>
+        </div>
+
+        <!-- 已解锁 -->
+        <div class="vault-open" id="vaultOpen" hidden>
+          <div class="toolbar">
+            <label class="search">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input id="vaultSearch" type="search" placeholder="搜索名称或账号" autocomplete="off">
+            </label>
+            <button class="btn btn-primary" id="newEntryBtn" type="button">
+              <svg class="icon"><use href="#i-plus"/></svg><span>添加</span>
+            </button>
+          </div>
+          <div class="vault-bar">
+            <span class="vault-status"><svg class="icon"><use href="#i-check"/></svg>已解锁，仅本次使用有效</span>
+            <button class="text-btn" id="lockBtn" type="button"><svg class="icon"><use href="#i-lock"/></svg>锁定</button>
+          </div>
+          <div class="list" id="vaultList"></div>
+          <div class="empty" id="vaultEmpty" hidden>
+            <svg class="empty-icon"><use href="#i-key"/></svg>
+            <p class="empty-title">还没有保存任何密码</p>
+            <p class="empty-text">点右上角“添加”，记下网站或应用的账号密码。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 计算器 -->
+      <section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" hidden>
+        <div class="calc" id="calc">
+          <div class="calc-screen">
+            <p class="calc-expr" id="calcExpr">0</p>
+            <p class="calc-result" id="calcResult" aria-live="polite"></p>
+          </div>
+          <div class="calc-tools" id="calcTools">
+            <button class="calc-tool" type="button" data-key="⌫" aria-label="退格">退格</button>
+            <button class="calc-tool" type="button" data-key="%" aria-label="百分号">%</button>
+          </div>
+          <div class="calc-keys" id="calcKeys">
+            <button class="calc-key is-fn" type="button" data-key="C" aria-label="全部清除">C</button>
+            <button class="calc-key is-fn" type="button" data-key="(" aria-label="左括号">(</button>
+            <button class="calc-key is-fn" type="button" data-key=")" aria-label="右括号">)</button>
+            <button class="calc-key is-op" type="button" data-key="÷" aria-label="除以">÷</button>
+            <button class="calc-key" type="button" data-key="7">7</button>
+            <button class="calc-key" type="button" data-key="8">8</button>
+            <button class="calc-key" type="button" data-key="9">9</button>
+            <button class="calc-key is-op" type="button" data-key="×" aria-label="乘以">×</button>
+            <button class="calc-key" type="button" data-key="4">4</button>
+            <button class="calc-key" type="button" data-key="5">5</button>
+            <button class="calc-key" type="button" data-key="6">6</button>
+            <button class="calc-key is-op" type="button" data-key="−" aria-label="减去">−</button>
+            <button class="calc-key" type="button" data-key="1">1</button>
+            <button class="calc-key" type="button" data-key="2">2</button>
+            <button class="calc-key" type="button" data-key="3">3</button>
+            <button class="calc-key is-op" type="button" data-key="+" aria-label="加上">+</button>
+            <button class="calc-key is-fn" type="button" data-key="±" aria-label="正负号">±</button>
+            <button class="calc-key" type="button" data-key="0">0</button>
+            <button class="calc-key" type="button" data-key=".">.</button>
+            <button class="calc-key is-eq" type="button" data-key="=" aria-label="等于">=</button>
+          </div>
+        </div>
+        <h2 class="section-title">算式记录 <span class="count" id="calcCount"></span><button class="text-btn calc-clear" id="calcClearHistory" type="button" hidden>清空</button></h2>
+        <div class="calc-history" id="calcHistory"></div>
+        <div class="empty" id="calcEmpty" hidden>
+          <svg class="empty-icon"><use href="#i-calc"/></svg>
+          <p class="empty-title">还没有算式记录</p>
+          <p class="empty-text">算完一道题后按“=”，记录会留在这里，点一下还能填回计算器继续改。</p>
+        </div>
+      </section>
+
+      <!-- 记账本 -->
+      <section class="panel" id="panel-ledger" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+        <form class="ledger-form" id="ledgerForm" autocomplete="off" novalidate>
+          <div class="seg" id="ledgerType" role="group" aria-label="收支类型">
+            <button class="seg-btn is-active" type="button" data-type="expense" aria-pressed="true">支出</button>
+            <button class="seg-btn" type="button" data-type="income" aria-pressed="false">收入</button>
+          </div>
+          <div class="cat-row" id="ledgerCats" role="group" aria-label="分类"></div>
+          <div class="money-row">
+            <label class="money-input">
+              <span>¥</span>
+              <input id="ledgerAmount" type="text" inputmode="decimal" placeholder="0.00" maxlength="12" aria-label="金额">
+            </label>
+            <input class="date-input" id="ledgerDate" type="date" aria-label="日期">
+          </div>
+          <input class="ledger-note-input" id="ledgerNote" type="text" maxlength="60" placeholder="备注（可不填），比如：午饭" aria-label="备注">
+          <p class="form-error" id="ledgerError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block ledger-submit" type="submit">记一笔</button>
+        </form>
+
+        <div class="month-bar">
+          <button class="icon-btn" id="ledgerPrev" type="button" aria-label="上个月" title="上个月"><svg class="icon"><use href="#i-back"/></svg></button>
+          <h2 class="month-title" id="ledgerMonth"></h2>
+          <button class="icon-btn month-next" id="ledgerNext" type="button" aria-label="下个月" title="下个月"><svg class="icon"><use href="#i-back"/></svg></button>
+        </div>
+        <div class="ledger-stats">
+          <div class="stat"><span>支出</span><strong id="ledgerOut">¥0.00</strong></div>
+          <div class="stat"><span>收入</span><strong id="ledgerIn">¥0.00</strong></div>
+          <div class="stat"><span>结余</span><strong id="ledgerNet">¥0.00</strong></div>
+        </div>
+        <h2 class="section-title">账目 <span class="count" id="ledgerCount"></span></h2>
+        <div class="list" id="ledgerList"></div>
+        <div class="empty" id="ledgerEmpty" hidden>
+          <svg class="empty-icon"><use href="#i-ledger"/></svg>
+          <p class="empty-title">这个月还没有账目</p>
+          <p class="empty-text" id="ledgerEmptyText"></p>
+        </div>
+      </section>
+
+      <!-- 倒数日 / 纪念日 -->
+      <section class="panel" id="panel-days" role="tabpanel" aria-labelledby="tab-days" hidden>
+        <form class="days-form" id="daysForm" autocomplete="off" novalidate>
+          <label class="field">
+            <span>什么日子</span>
+            <input id="dayTitle" type="text" maxlength="40" placeholder="比如：妈妈生日、结婚纪念日">
+          </label>
+          <label class="field">
+            <span>哪一天</span>
+            <input id="dayDate" type="date">
+          </label>
+          <label class="check-line">
+            <input id="dayRepeat" type="checkbox">
+            <span>每年重复（生日、纪念日每年都帮你数）</span>
+          </label>
+          <p class="form-error" id="daysError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit">记下这个日子</button>
+        </form>
+        <h2 class="section-title">我的日子</h2>
+        <div class="list" id="daysList"></div>
+        <div class="empty" id="daysEmpty" hidden>
+          <svg class="empty-icon"><use href="#i-days"/></svg>
+          <p class="empty-title">还没有记下日子</p>
+          <p class="empty-text">生日、纪念日、考试、旅行……记下来，它会一直帮你数着还有多少天。生日和纪念日可以勾选“每年重复”。</p>
+        </div>
+      </section>
+
+      <!-- 闹钟 -->
+      <section class="panel" id="panel-alarm" role="tabpanel" aria-labelledby="tab-alarm" hidden>
+        <div class="alarm-clock" aria-hidden="true">
+          <span class="alarm-now-label">现在时间</span>
+          <strong class="alarm-now-time" id="alarmNow">--:--:--</strong>
+        </div>
+        <form class="alarm-form" id="alarmForm" autocomplete="off" novalidate>
+          <div class="alarm-row">
+            <label class="alarm-field alarm-field-time">
+              <span>时间</span>
+              <input type="time" id="alarmTime" required aria-label="闹钟时间">
+            </label>
+            <label class="alarm-field">
+              <span>名称（可不填）</span>
+              <input type="text" id="alarmLabel" maxlength="20" placeholder="起床、吃药、开会…" aria-label="闹钟名称">
+            </label>
+          </div>
+          <div class="alarm-days" id="alarmDays" role="group" aria-label="重复的星期"></div>
+          <div class="alarm-presets" id="alarmPresets" role="group" aria-label="快捷重复">
+            <button class="text-btn" type="button" data-preset="all">每天</button>
+            <button class="text-btn" type="button" data-preset="work">工作日</button>
+            <button class="text-btn" type="button" data-preset="weekend">周末</button>
+            <button class="text-btn" type="button" data-preset="once">仅一次</button>
+          </div>
+          <p class="form-error" id="alarmError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block alarm-submit" type="submit">添加闹钟</button>
+        </form>
+        <p class="alarm-tip"><svg class="icon"><use href="#i-alarm"/></svg><span>闹钟只在蓝皮本开着时才会响：请让页面留在屏幕上，别锁屏或切走。</span></p>
+        <h2 class="section-title">我的闹钟 <span class="count" id="alarmCount"></span></h2>
+        <div class="list" id="alarmList"></div>
+        <div class="empty" id="alarmEmpty" hidden>
+          <svg class="empty-icon"><use href="#i-alarm"/></svg>
+          <p class="empty-title">还没有闹钟</p>
+          <p class="empty-text">选好时间点“添加闹钟”。可以只响一次，也可以按星期重复，到点会响铃并震动。</p>
+        </div>
+      </section>
+
+      <!-- 手写涂鸦 -->
+      <section class="panel" id="panel-sketch" role="tabpanel" aria-labelledby="tab-sketch" hidden>
+        <div class="sketch-board">
+          <canvas id="sketchCanvas" aria-label="涂鸦画布，用手指或鼠标在这里写字画画"></canvas>
+        </div>
+        <div class="sketch-tools">
+          <div class="sketch-group" id="sketchColors" role="group" aria-label="笔色"></div>
+          <div class="sketch-group" id="sketchSizes" role="group" aria-label="笔粗"></div>
+          <div class="sketch-actions">
+            <button class="btn btn-ghost btn-sm" id="sketchUndo" type="button" disabled><svg class="icon"><use href="#i-undo"/></svg><span>撤销</span></button>
+            <button class="btn btn-ghost btn-sm" id="sketchClear" type="button" disabled><svg class="icon"><use href="#i-trash"/></svg><span>清空</span></button>
+            <button class="btn btn-primary btn-sm" id="sketchSave" type="button" disabled><svg class="icon"><use href="#i-check"/></svg><span>保存</span></button>
+          </div>
+        </div>
+        <h2 class="section-title">已保存的涂鸦</h2>
+        <div class="list" id="sketchList"></div>
+        <div class="empty" id="sketchEmpty" hidden>
+          <svg class="empty-icon"><use href="#i-brush"/></svg>
+          <p class="empty-title">还没有保存的涂鸦</p>
+          <p class="empty-text">在上面画完点“保存”，图画会留在这里，还能导出成图片。</p>
+        </div>
+      </section>
+
+      <!-- 命令（Stellar / Shizuku / Root 的 shell 工具，可运行 .sh 脚本） -->
+      <section class="panel" id="panel-shell" role="tabpanel" aria-labelledby="tab-shell" hidden>
+        <div class="shell-card">
+          <div class="shell-head">
+            <div>
+              <h2 class="section-title shell-title">命令（Stellar / Shizuku / Root）</h2>
+              <p class="shell-desc">用 <strong>Stellar</strong>（Shizuku 分支）、<strong>Shizuku</strong> 或 <strong>Root（su）</strong>执行命令和 <code>.sh</code> 脚本。需要安卓 APK 且手机上有对应的服务或已 root；纯浏览器里不能执行任何系统命令。</p>
+            </div>
+            <span class="shell-badge" id="shellBadge" data-state="unknown">检测中…</span>
+          </div>
+          <p class="shell-status" id="shellStatus" role="status">正在检查运行环境…</p>
+          <div class="shell-modes" id="shellModes" role="group" aria-label="执行方式">
+            <button class="chip" type="button" data-mode="auto" aria-pressed="true">自动</button>
+            <button class="chip" type="button" data-mode="root" aria-pressed="false">Root</button>
+            <button class="chip" type="button" data-mode="stellar" aria-pressed="false">Stellar</button>
+            <button class="chip" type="button" data-mode="shizuku" aria-pressed="false">Shizuku</button>
+          </div>
+          <div class="shell-actions">
+            <button class="btn btn-ghost btn-sm" id="shellRefresh" type="button"><svg class="icon"><use href="#i-refresh"/></svg><span>重新检测</span></button>
+            <button class="btn btn-primary btn-sm" id="shellAuth" type="button" hidden><svg class="icon"><use href="#i-key"/></svg><span id="shellAuthLabel">申请授权</span></button>
+          </div>
+          <div class="shell-presets" id="shellPresets" role="group" aria-label="常用命令"></div>
+          <form class="shell-form" id="shellForm" autocomplete="off">
+            <input id="shellInput" type="text" maxlength="500" placeholder="输入命令，比如 getprop ro.product.model" aria-label="要执行的命令" enterkeyhint="send">
+            <button class="btn btn-primary" id="shellRun" type="submit" disabled><svg class="icon"><use href="#i-play"/></svg><span>执行</span></button>
+          </form>
+          <div class="shell-script">
+            <button class="btn btn-ghost btn-sm" id="shellScriptPick" type="button" disabled><svg class="icon"><use href="#i-upload"/></svg><span>选择 .sh 脚本并运行</span></button>
+            <input id="shellScriptFile" type="file" accept=".sh,text/x-shellscript,text/plain" hidden>
+            <p class="shell-script-hint" id="shellScriptHint">脚本交给 sh 从标准输入执行，shebang（#! 行）会被忽略；最长 64 KB。</p>
+          </div>
+          <pre class="shell-output" id="shellOutput" hidden aria-live="polite"></pre>
+          <details class="shell-help">
+            <summary>怎么让 Stellar / Shizuku / Root 跑起来？</summary>
+            <ol>
+              <li><strong>Stellar</strong>（<code>roro.stellar.manager</code>）：安装并启动 Stellar 服务（可以用无线调试、电脑 ADB，也可以在已 root 的手机上直接以 Root 启动），回到这里点“重新检测 → 申请 Stellar 授权”。Stellar 服务以 Root 启动时，命令就是 root 身份（uid 0）；以 ADB 启动时是 shell 身份（uid 2000）。</li>
+              <li><strong>Shizuku</strong>（<code>moe.shizuku.privileged.api</code>）：在开发者选项里打开“无线调试”，按 Shizuku 里的提示启动服务，再回来点“重新检测 → 申请 Shizuku 授权”。命令以 shell 用户（uid 2000）运行，不是 root。</li>
+              <li><strong>Root</strong>：手机已经 root（Magisk / KernelSU / APatch 等，系统里有 <code>su</code>）时，把执行方式切到“Root”。第一次执行会弹出 su 授权框，请点“允许”；超时没点的话重新执行一次即可。</li>
+              <li><strong>脚本</strong>：点“选择 .sh 脚本并运行”，选中的脚本按当前执行方式交给 <code>sh -s</code> 从标准输入运行（最长 64 KB，shebang 会被忽略，所以请用 sh 语法）。</li>
+            </ol>
+            <p>“自动”会按 Stellar 已授权 → Shizuku 已授权 → 检测到 su 的顺序选择。装了 Stellar 或原版 Shizuku 都用同一个 APK，不用分别打包。普通浏览器网页（包括装到桌面的网页版）没有原生桥接，这个分区只会显示说明，不会伪造执行结果。</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- KSU 模块：通过 Root 管理 /data/adb/modules，可启用/禁用、标记删除、运行 action.sh、打开模块 WebUI -->
+      <section class="panel" id="panel-ksu" role="tabpanel" aria-labelledby="tab-ksu" hidden>
+        <!-- 提权面板：按包名自检已安装的提权工具；内置 Ghostlock / iQOO 提权工具 / KernelSU 可一键调起系统安装器 -->
+        <div class="ksu-card esc-card" id="escCard">
+          <div class="ksu-head">
+            <div>
+              <h2 class="section-title ksu-title">提权面板</h2>
+              <p class="ksu-desc">按包名自动检测手机上的提权工具装没装（自检不弹 root 授权框）。蓝皮本已内置 Ghostlock <code>0.6.1-pd2118</code>（<code>dev.pd2118.ghostlock</code>，<strong>只适用于 iQOO Neo5 活力版 PD2118</strong>）、iQOO 提权工具 <code>1.1</code>（<code>com.iqoo.escalate</code>，<strong>只适用于 iQOO Neo6 SE</strong>）和 KernelSU <code>v3.3.1</code>（<code>me.weishu.kernelsu</code>，通用 Root 管理器），不用再单独传 APK 到手机。</p>
+            </div>
+            <span class="ksu-badge" id="escBadge" data-state="idle">检测中…</span>
+          </div>
+          <p class="ksu-status" id="escStatus" role="status">正在按包名自检已安装的应用…</p>
+          <div class="ksu-actions">
+            <button class="btn btn-primary btn-sm" id="escCheck" type="button"><svg class="icon"><use href="#i-refresh"/></svg><span>自检</span></button>
+          </div>
+          <div class="esc-list" id="escList" aria-live="polite"></div>
+          <details class="shell-help">
+            <summary>怎么用提权面板？有什么要注意的？</summary>
+            <ol>
+              <li><strong>自检</strong>：点“自检”（或切回本分区、从别的应用返回时）会按包名一次性检测下面每个应用是否已安装，并显示已安装的版本号。</li>
+              <li><strong>安装内置应用</strong>：点对应行的“安装”，蓝皮本会把内置的安装包解出来并调起系统安装器；请在安装界面点“安装”确认。没有 root 时不能静默安装，这一步必须由你确认。</li>
+              <li><strong>允许安装未知应用</strong>：如果系统提示不允许从蓝皮本安装，点“安装”会先打开对应的设置页，允许“蓝皮本”安装未知应用后返回，再点一次即可。</li>
+              <li><strong>打开</strong>：装好后点“打开”直接启动；重启后 root 消失时，用 Ghostlock（PD2118）或 iQOO 提权工具（Neo6 SE）重新越狱，越狱完成后按返回键回到蓝皮本，再点下方“刷新模块”。</li>
+            </ol>
+            <p><strong>请按机型选择</strong>：Ghostlock 只适用于 iQOO Neo5 活力版（PD2118）；iQOO 提权工具只适用于 iQOO Neo6 SE，其他机型请勿使用。KernelSU 是通用 Root 管理器，需要设备内核支持。Shizuku / Stellar 只做检测，请自行安装。内置安装包以原样打包进蓝皮本，蓝皮本不会自动更新它们；普通网页版不能检测、安装或打开这些应用。</p>
+          </details>
+        </div>
+        <!-- 防格机守护：蓝皮本内置的 KSU / APatch 模块（id: fanggeji），在这里用 root 自助安装 / 卸载 -->
+        <div class="ksu-card fg-card" id="fgCard">
+          <div class="ksu-head">
+            <div>
+              <h2 class="section-title ksu-title">内置模块 · 防格机守护</h2>
+              <p class="ksu-desc">蓝皮本内置的 KernelSU / APatch 模块（<code>fanggeji</code>），点一下就能自助安装。它以 root 身份在后台运行，做三类检查：每 2 秒扫一遍正在运行的命令，发现明显的“格机”指令（清空 <code>/data</code>、<code>/system</code>，写块设备，<code>mkfs</code> 等）就结束该进程；每 1 秒做一次行为检查——有非系统进程以写方式打开 <code>/dev/block/*</code> 块设备，或正在执行 <code>gztmp*</code>、<code>/tmp</code>、<code>/data/local/tmp</code> 里纯数字命名的可执行文件（自解压格机脚本释放的 ELF），就结束它；每 60 秒扫一遍其他模块的脚本，发现这类指令就自动停用那个模块（下次开机不再加载）。<strong>这是用户态的启发式防护（看命令行文字 + 看进程行为），没有内核拦截，可能误判、也可能被绕过，不能替代备份。</strong></p>
+            </div>
+            <span class="ksu-badge" id="fgBadge" data-state="idle">未检测</span>
+          </div>
+          <p class="ksu-status" id="fgStatus" role="status">点“检测”通过 root 查看防格机守护是否已安装（第一次会弹 su 授权框）。</p>
+          <div class="ksu-actions">
+            <button class="btn btn-primary btn-sm" id="fgInstall" type="button"><svg class="icon"><use href="#i-download"/></svg><span>安装防格机</span></button>
+            <button class="btn btn-ghost btn-sm" id="fgCheck" type="button"><svg class="icon"><use href="#i-refresh"/></svg><span>检测</span></button>
+            <button class="btn btn-ghost btn-sm" id="fgRemove" type="button"><svg class="icon"><use href="#i-trash"/></svg><span>卸载</span></button>
+          </div>
+          <pre class="fg-log" id="fgLog" hidden></pre>
+          <details class="shell-help">
+            <summary>它会拦什么？怎么安装和卸载？有什么限制？</summary>
+            <ul>
+              <li><strong>拦截规则</strong>：① 命令文字——删除根目录、整个 <code>/data</code>（含 <code>/data/adb</code>）、<code>/system</code>、<code>/vendor</code>、<code>/sdcard</code> 等目录或其通配符，写 <code>/dev/block</code>，以及 <code>mkfs</code> / <code>mke2fs</code> / <code>wipefs</code> / <code>sgdisk</code> / <code>fastboot erase/format</code> / <code>--wipe_data</code>，只针对 shell、<code>rm</code>、<code>dd</code>、<code>mkfs</code>、<code>su</code> 等进程；② 写块设备——不在白名单里的进程只要以写方式打开了 <code>/dev/block/*</code> 就会被结束（<code>init</code>、<code>vold</code>、<code>mkfs.*</code>、<code>fsck.*</code>、<code>e2fsck</code>、<code>update_engine</code> 等系统组件除外）；③ 临时可执行文件——执行文件位于 <code>gztmp*</code>、<code>/tmp</code>、<code>/data/local/tmp</code> 且文件名是纯数字的进程（<code>闪存清理.sh</code> 这类“脚本外壳 + gzip 包着原生 ELF”的自解压样本会这么做）。<code>rm -rf /data/local/tmp/…</code>、<code>/data/adb/modules/某个模块</code> 这类正常操作不会被动。</li>
+              <li><strong>自助安装</strong>：点“安装防格机”，蓝皮本会通过 root 把模块写到 <code>/data/adb/modules_update/fanggeji</code>，重启手机后由 KernelSU / APatch 接管生效；再点一次是更新。卸载点“卸载”即可，重启后彻底移除。</li>
+              <li><strong>日志</strong>：拦截记录在 <code>/data/adb/fanggeji/guard.log</code>，被停用的模块记在 <code>/data/adb/fanggeji/quarantine.log</code>，卡片下方会显示最近几条。</li>
+              <li><strong>限制</strong>：没有内核态拦截，靠每 1～2 秒轮询一次 <code>/proc</code>——如果程序启动后不到 1 秒就写完块设备，可能来不及；把 ELF 释放到其他目录并改成普通文件名再执行的样本，行为检查也认不出来；模块的 <code>post-fs-data.sh</code> 等在开机很早的阶段运行，防格机守护启动前这一刻拦不住；被停用的模块要到下次开机才不再加载（已经挂载的文件也撤不掉）；命令文字匹配可能误伤命令行里恰好带这些字样的脚本。发现误伤可以看日志后卸载本模块，或到模块目录里手动删掉被停用模块的 <code>disable</code> 文件。</li>
+            </ul>
+          </details>
+        </div>
+        <div class="ksu-card">
+          <div class="ksu-head">
+            <div>
+              <h2 class="section-title ksu-title">KSU 模块</h2>
+              <p class="ksu-desc">管理 KernelSU / APatch 的模块（<code>/data/adb/modules</code>）：查看状态、启用或禁用、标记删除、运行 <code>action.sh</code>，以及打开带 <code>webroot</code> 的模块 WebUI。需要安卓 APK 和 Root（su）授权。</p>
+            </div>
+            <span class="ksu-badge" id="ksuBadge" data-state="idle">未读取</span>
+          </div>
+          <p class="ksu-status" id="ksuStatus" role="status">正在检查运行环境…</p>
+          <div class="ksu-actions">
+            <button class="btn btn-primary btn-sm" id="ksuRefresh" type="button"><svg class="icon"><use href="#i-refresh"/></svg><span>刷新模块</span></button>
+          </div>
+          <pre class="shell-output" id="ksuOutput" hidden aria-live="polite"></pre>
+          <div class="ksu-list" id="ksuList" hidden></div>
+          <p class="ksu-empty" id="ksuEmpty" hidden></p>
+          <details class="shell-help">
+            <summary>模块操作会做什么？有什么要注意的？</summary>
+            <ol>
+              <li><strong>读取</strong>：通过 <code>su</code> 以 Root 身份读取每个模块的 <code>module.prop</code> 和标记文件。第一次操作会弹出 su 授权框，请点“允许”；普通网页版没有原生桥接，不能读取或操作模块。</li>
+              <li><strong>启用 / 禁用</strong>：在模块目录里删除或创建 <code>disable</code> 标记，<strong>重启手机后生效</strong>。禁用后模块页面（WebUI）和 <code>action.sh</code> 也不能运行，重启并启用后恢复。</li>
+              <li><strong>删除</strong>：先确认，再写入 <code>remove</code> 标记；<strong>重启后</strong>由 KernelSU 删除模块目录。重启前还能点“取消删除”。这里不会立刻 <code>rm -rf</code> 模块，避免模块还挂载着时误删文件。</li>
+              <li><strong>action.sh</strong>：以 Root 身份、在模块目录里执行 <code>sh action.sh</code>，最长 60 秒，输出显示在上方。只运行你信任的模块脚本。</li>
+              <li><strong>WebUI</strong>：像 KsuWebUI 一样在应用内打开模块的 <code>webroot/index.html</code>，并提供 <code>ksu.exec</code>、<code>ksu.toast</code>、<code>ksu.fullScreen</code>、<code>ksu.moduleInfo</code> 等常用接口（模块页面同样以 Root 身份运行，只打开可信模块）。重复按返回键回到蓝皮本；暂不支持模块页面的 blob 文件下载。</li>
+            </ol>
+            <p>已禁用、待删除或等待更新生效的模块需要先重启，之后才能运行 <code>action.sh</code> 或打开 WebUI。KernelSU 的模块一般在开机时加载，所以这里的启用、禁用、删除都不会立刻改变正在运行的系统。</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 俄罗斯方块 -->
+      <section class="panel" id="panel-tetris" role="tabpanel" aria-labelledby="tab-tetris" hidden>
+        <div class="game-head">
+          <h2 class="section-title">俄罗斯方块</h2>
+          <p class="game-sub">10×20 棋盘，7 种方块。方向键移动，↑/Z 顺逆旋转（SRS 踢墙），C 暂存，空格直接落底；有 3 个预览和 0.5 秒锁定延迟。每消 10 行升一级，下落越来越快；连续消行、四连消、Back-to-Back 和 T-Spin 都有额外加分。最高分只记在本机。</p>
+        </div>
+        <div class="game-stats tetris-stats">
+          <div class="game-stat"><span>得分</span><strong id="tetrisScore">0</strong></div>
+          <div class="game-stat"><span>消行</span><strong id="tetrisLines">0</strong></div>
+          <div class="game-stat"><span>等级</span><strong id="tetrisLevel">1</strong></div>
+          <div class="game-stat"><span>连击</span><strong id="tetrisCombo">—</strong></div>
+          <div class="game-stat"><span>最高</span><strong id="tetrisBest">0</strong></div>
+        </div>
+        <p class="tetris-notice" id="tetrisNotice" role="status" hidden></p>
+        <div class="tetris-stage">
+          <div class="tetris-board-wrap">
+            <canvas id="tetrisCanvas" width="300" height="600" aria-label="俄罗斯方块棋盘"></canvas>
+            <div class="game-overlay" id="tetrisOverlay">
+              <p class="game-overlay-title" id="tetrisOverlayTitle">准备好了吗？</p>
+              <p class="game-overlay-text" id="tetrisOverlayText">点“开始游戏”，或用下方按钮操作。每消 10 行升一级。</p>
+              <button class="btn btn-primary" id="tetrisStart" type="button">开始游戏</button>
+            </div>
+          </div>
+          <div class="tetris-side">
+            <span class="tetris-next-label">暂存</span>
+            <canvas id="tetrisHold" class="tetris-next tetris-hold" width="120" height="78" aria-label="暂存的方块"></canvas>
+            <span class="tetris-next-label">接下来</span>
+            <canvas id="tetrisNext" class="tetris-next" width="120" height="234" aria-label="接下来的三个方块"></canvas>
+            <button class="btn btn-ghost btn-sm" id="tetrisMusic" type="button" data-music-toggle aria-pressed="true" title="背景音乐与音效开关"><svg class="icon"><use href="#i-music"/></svg><span>音乐 开</span></button>
+            <button class="btn btn-ghost btn-sm" id="tetrisPause" type="button" disabled><svg class="icon"><use href="#i-pause"/></svg><span>暂停</span></button>
+            <ul class="tetris-keys">
+              <li><kbd>←</kbd><kbd>→</kbd> 移动</li>
+              <li><kbd>↑</kbd> 顺时针 <kbd>Z</kbd> 逆时针</li>
+              <li><kbd>↓</kbd> 慢落 · <kbd>空格</kbd> 落底</li>
+              <li><kbd>C</kbd> 暂存</li>
+              <li><kbd>P</kbd> 暂停</li>
+            </ul>
+          </div>
+        </div>
+        <div class="game-pad tetris-pad" role="group" aria-label="方块操作按钮">
+          <button class="game-key" type="button" data-tetris="hold" aria-label="暂存方块">暂存</button>
+          <button class="game-key" type="button" data-tetris="rotateCCW" aria-label="逆时针旋转">↺</button>
+          <button class="game-key" type="button" data-tetris="left" aria-label="左移">◀</button>
+          <button class="game-key" type="button" data-tetris="rotate" aria-label="顺时针旋转">⟳</button>
+          <button class="game-key" type="button" data-tetris="right" aria-label="右移">▶</button>
+          <button class="game-key" type="button" data-tetris="down" aria-label="下落一格">▼</button>
+          <button class="game-key game-key-wide" type="button" data-tetris="drop" aria-label="直接落底">落底</button>
+        </div>
+        <p class="game-tip">手机上按住 ◀ ▶ ▼ 可以连续移动；离开这个分区会自动暂停。点“音乐 开/关”可切换背景音乐和音效（两个游戏共用这个开关，会记住选择）。</p>
+      </section>
+
+      <!-- 红帽冒险（横版平台闯关） -->
+      <section class="panel" id="panel-adventure" role="tabpanel" aria-labelledby="tab-adventure" hidden>
+        <div class="game-head">
+          <h2 class="section-title">红帽冒险</h2>
+          <p class="game-sub">一路向右，踩扁小怪、顶开问号块、收集金币，跑到终点旗杆过关，共两关。角色和场景全部用代码自绘。</p>
+        </div>
+        <div class="game-stats adv-stats">
+          <div class="game-stat"><span>得分</span><strong id="advScore">0</strong></div>
+          <div class="game-stat"><span>金币</span><strong id="advCoins">0</strong></div>
+          <div class="game-stat"><span>生命</span><strong id="advLives">♥♥♥</strong></div>
+          <div class="game-stat"><span>时间</span><strong id="advTime">300</strong></div>
+          <div class="game-stat"><span>关卡</span><strong id="advLevel">1</strong></div>
+          <div class="game-stat"><span>最高</span><strong id="advBest">0</strong></div>
+        </div>
+        <div class="adv-stage">
+          <canvas id="adventureCanvas" class="adv-canvas" width="480" height="320" aria-label="红帽冒险游戏画面"></canvas>
+          <div class="game-overlay" id="advOverlay">
+            <p class="game-overlay-title" id="advOverlayTitle">红帽冒险</p>
+            <p class="game-overlay-text" id="advOverlayText">一路向右，踩扁小怪、顶开问号块、收集金币，跑到终点旗杆过关。共两关。</p>
+            <button class="btn btn-primary" id="advStart" type="button">开始冒险</button>
+          </div>
+        </div>
+        <div class="adv-controls">
+          <div class="game-pad adv-pad" role="group" aria-label="左右移动">
+            <button class="game-key" type="button" data-adv="left" aria-label="向左">◀</button>
+            <button class="game-key" type="button" data-adv="right" aria-label="向右">▶</button>
+          </div>
+          <button class="game-key game-key-jump" type="button" data-adv="jump" aria-label="跳跃">跳</button>
+          <button class="btn btn-ghost btn-sm adv-pause" id="advPause" type="button" disabled><svg class="icon"><use href="#i-pause"/></svg><span>暂停</span></button>
+          <button class="btn btn-ghost btn-sm adv-music" id="advMusic" type="button" data-music-toggle aria-pressed="true" title="背景音乐与音效开关"><svg class="icon"><use href="#i-music"/></svg><span>音乐 开</span></button>
+        </div>
+        <p class="game-tip adv-keys">键盘：<kbd>←</kbd> <kbd>→</kbd> 或 <kbd>A</kbd> <kbd>D</kbd> 移动，<kbd>空格</kbd> / <kbd>↑</kbd> 跳（按住跳得更高），<kbd>P</kbd> 暂停。手机用下方 ◀ ▶ 和“跳”。掉坑或时间耗尽扣 1 条命并回到本关起点，受伤只会在原地向上弹起、不会被推进坑里。</p>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <svg class="icon"><use href="#i-lock"/></svg>
+      <span>所有内容只保存在这台设备上，不会上传</span>
+      <span class="colophon-tools">
+        <button class="text-btn" id="backupExportBtn" type="button" title="把便签、待办、账目、倒数日、闹钟、涂鸦和密码本导出成一个备份文件">备份</button>
+        <button class="text-btn" id="backupImportBtn" type="button" title="从备份文件恢复">恢复</button>
+      </span>
+      <input id="backupFile" type="file" accept=".json,application/json" hidden>
+    </footer>
+  </div>
+</div>
+
+<!-- 便签编辑页 -->
+<div class="editor" id="editor" role="dialog" aria-modal="true" aria-labelledby="editorHeading" hidden>
+  <div class="editor-inner">
+    <header class="editor-bar">
+      <button class="text-btn" id="editorBack" type="button"><svg class="icon"><use href="#i-back"/></svg>返回</button>
+      <span class="editor-heading" id="editorHeading">新建便签</span>
+      <button class="btn btn-primary" id="editorSave" type="button">保存</button>
+    </header>
+    <div class="paper">
+      <input class="note-title" id="noteTitle" type="text" placeholder="标题" maxlength="80" autocomplete="off" aria-label="标题">
+      <textarea class="note-body" id="noteBody" placeholder="写点什么……" aria-label="正文"></textarea>
+    </div>
+    <footer class="editor-foot">
+      <button class="chip" id="notePinToggle" type="button" aria-pressed="false"><svg class="icon"><use href="#i-pin"/></svg>置顶</button>
+      <button class="chip" id="noteExport" type="button" title="把这条便签导出成 .txt 文件"><svg class="icon"><use href="#i-download"/></svg>导出</button>
+      <button class="chip" id="noteToTodo" type="button" title="把便签正文按行转成待办，并自动保存这条便签"><svg class="icon"><use href="#i-todo"/></svg>转待办</button>
+      <button class="chip chip-danger" id="noteDelete" type="button"><svg class="icon"><use href="#i-trash"/></svg>删除</button>
+      <span class="note-count" id="noteCount"></span>
+      <span class="stamp-text" id="noteStamp"></span>
+    </footer>
+  </div>
+</div>
+
+<!-- 密码条目编辑页 -->
+<div class="editor" id="entryEditor" role="dialog" aria-modal="true" aria-labelledby="entryHeading" hidden>
+  <div class="editor-inner editor-inner-narrow">
+    <header class="editor-bar">
+      <button class="text-btn" id="entryBack" type="button"><svg class="icon"><use href="#i-back"/></svg>返回</button>
+      <span class="editor-heading" id="entryHeading">添加密码</span>
+      <button class="btn btn-primary" id="entrySave" type="button">保存</button>
+    </header>
+    <form class="entry-form" id="entryForm" autocomplete="off" novalidate>
+      <label class="field">
+        <span>名称</span>
+        <input type="text" id="entryName" maxlength="60" placeholder="比如：微信、公司邮箱" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>账号</span>
+        <input type="text" id="entryUser" maxlength="120" placeholder="用户名、手机号或邮箱" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <div class="field">
+        <span>密码</span>
+        <div class="pass-row">
+          <input type="text" id="entryPass" maxlength="200" placeholder="要保存的密码" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="icon-btn" id="entryGen" type="button" aria-label="生成随机密码" title="生成随机密码"><svg class="icon"><use href="#i-refresh"/></svg></button>
+        </div>
+      </div>
+      <label class="field">
+        <span>备注（可不填）</span>
+        <textarea id="entryNote" rows="3" maxlength="500" placeholder="密保问题、绑定手机等"></textarea>
+      </label>
+      <p class="form-error" id="entryError" role="alert" hidden></p>
+    </form>
+  </div>
+</div>
+
+<!-- 确认弹窗 -->
+<div class="dialog-backdrop" id="dialog" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogMsg">
+    <h3 id="dialogTitle"></h3>
+    <p id="dialogMsg"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" id="dialogCancel" type="button">取消</button>
+      <button class="btn btn-danger" id="dialogOk" type="button">删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- 重命名弹窗 -->
+<div class="dialog-backdrop" id="renameDialog" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="renameTitle">
+    <h3 id="renameTitle">重命名</h3>
+    <input class="dialog-input" id="renameInput" type="text" maxlength="80" placeholder="名称" autocomplete="off">
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" id="renameCancel" type="button">取消</button>
+      <button class="btn btn-primary" id="renameOk" type="button">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 闹钟响铃提醒 -->
+<div class="alarm-ring" id="alarmRing" role="alertdialog" aria-modal="true" aria-labelledby="alarmRingLabel" hidden>
+  <div class="alarm-ring-box">
+    <svg class="alarm-ring-icon" aria-hidden="true"><use href="#i-alarm"/></svg>
+    <p class="alarm-ring-time" id="alarmRingTime">--:--</p>
+    <p class="alarm-ring-label" id="alarmRingLabel">闹钟时间到了</p>
+    <div class="alarm-ring-actions">
+      <button class="btn btn-ghost" id="alarmSnooze" type="button">再响 5 分钟</button>
+      <button class="btn btn-danger" id="alarmStop" type="button">关闭闹钟</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

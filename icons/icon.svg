@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c4ea8"/>
+      <stop offset="1" stop-color="#16295c"/>
+    </linearGradient>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="none"/>
+      <rect y="0" width="6" height="2" fill="#000" opacity=".10"/>
+      <rect x="0" width="2" height="6" fill="#fff" opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#cloth)"/>
+  <rect width="512" height="512" rx="96" fill="url(#weave)"/>
+  <rect x="112" y="96" width="288" height="340" rx="20" fill="#f8f5ec"/>
+  <rect x="112" y="96" width="34" height="340" rx="14" fill="#d9d3c2"/>
+  <g fill="none" stroke="#23409a" stroke-opacity=".42" stroke-width="10" stroke-linecap="round">
+    <path d="M182 190h166"/>
+    <path d="M182 250h166"/>
+    <path d="M182 310h166"/>
+    <path d="M182 370h104"/>
+  </g>
+  <g transform="rotate(-6 352 388)">
+    <rect x="292" y="328" width="120" height="120" rx="18" fill="#c03d2b"/>
+    <rect x="304" y="340" width="96" height="96" rx="10" fill="none" stroke="#fbeadf" stroke-opacity=".7" stroke-width="6"/>
+    <g fill="none" stroke="#fbeadf" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M328 372h48"/>
+      <path d="M348 372v52"/>
+      <path d="M348 396h28"/>
+      <path d="M340 404l30 20"/>
+    </g>
+  </g>
+</svg>

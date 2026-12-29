@@ -1,0 +1,67 @@
+name: 构建安卓 APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 安装 Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # GitHub 的 ubuntu-latest 运行器已经自带 Android SDK（含平台 35 和 build-tools 35.0.0），
+      # 不需要再装第三方 SDK 插件，只要把许可接受掉即可。
+      - name: 准备 Android SDK
+        run: |
+          set -e
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK" -name sdkmanager -type f 2>/dev/null | head -n1)"
+          fi
+          echo "SDK=$SDK"
+          echo "sdkmanager=$SDKMANAGER"
+          ls "$SDK/platforms" 2>/dev/null | head -20 || true
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+
+      - name: 安装依赖
+        run: npm install --no-audit --no-fund
+
+      - name: 运行逻辑测试
+        run: npm test
+
+      - name: 生成网页资源并添加 Android 平台
+        run: |
+          node scripts/copy-www.mjs
+          npx cap add android
+          node scripts/patch-android.mjs
+          npx cap sync android
+
+      - name: 构建调试版 APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: 上传 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: lanpiben-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

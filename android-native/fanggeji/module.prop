@@ -1,0 +1,6 @@
+id=fanggeji
+name=防格机守护（蓝皮本内置）
+version=v1.1.0
+versionCode=2
+author=蓝皮本
+description=启发式防格机 v1.1：结束正在执行明显格机指令（清空 /data、/system，写块设备，mkfs 等）的进程，停用脚本里含这类指令的其他模块；并每 1 秒结束以写方式打开 /dev/block/* 的非系统进程，以及执行 gztmp*、/tmp、/data/local/tmp 里纯数字命名可执行文件的进程（自解压 ELF 格机脚本的典型手法）。不能替代备份，也不能保证 100% 拦截。
